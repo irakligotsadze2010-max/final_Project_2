@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ავტორიზაცია | Modern Shoes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-light">
+
+    <header>
+        <nav class="navbar">
+            <div class="container nav-container">
+                <div class="logo">SHOE<span>BOX</span></div>
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('index') }}">მთავარზე დაბრუნება</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="auth-section section-padding">
+        <div class="container auth-wrapper">
+            <div class="auth-box">
+                
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                  {% if messages %}
+                    <div class="flash-messages">
+                      {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                {% endwith %}
+
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchTab('login')">შესვლა</button>
+                    <button class="auth-tab" onclick="switchTab('register')">რეგისტრაცია</button>
+                </div>
+
+                <form action="/login" method="POST" id="login-form" class="auth-form">
+                    <h2>მოგესალმებით</h2>
+                    <p class="auth-subtitle">შეიყვანეთ თქვენი მონაცემები</p>
+                    
+                    <div class="input-group">
+                        <label for="login-email">ელ. ფოსტა</label>
+                        <input type="email" id="login-email" name="email" placeholder="example@mail.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">პაროლი</label>
+                        <input type="password" id="login-password" name="password" placeholder="••••••••" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-full">სისტემაში შესვლა</button>
+                </form>
+
+                <form action="/register" method="POST" id="register-form" class="auth-form hidden">
+                    <h2>შექმენი ანგარიში</h2>
+                    <p class="auth-subtitle">შემოგვიერთდი დღესვე</p>
+                    
+                    <div class="input-group">
+                        <label for="reg-name">სრული სახელი</label>
+                        <input type="text" id="reg-name" name="name" placeholder="მაგ: ნიკა კაპანაძე" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-email">ელ. ფოსტა</label>
+                        <input type="email" id="reg-email" name="email" placeholder="example@mail.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-password">პაროლი</label>
+                        <input type="password" id="reg-password" name="password" placeholder="მინიმუმ 6 სიმბოლო" minlength="6" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-full">რეგისტრაცია</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>
+
